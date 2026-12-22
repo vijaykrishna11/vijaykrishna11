@@ -1,16 +1,21 @@
 # Hi, I'm Vijay
 
-I build machine learning and data systems end to end: pipelines that run on a schedule, models
-measured against an honest baseline, and services with tests and CI. Every number below links to
-the run or file it came from.
+I build machine learning, data engineering, and AI systems end to end: pipelines that run on a
+schedule, models measured against an honest baseline, and services with tests, observability, and
+CI. Every number below links to the run or file it came from.
 
 ## Selected work
 
 | Project | What it is | Result | Stack |
 |---|---|---|---|
+| [CausalAudit](https://github.com/vijaykrishna11/causal-audit) | From-scratch A/B auditing, causal inference (IV/LATE, Lin 2013, cross-fitted CUPAC), mSPRT sequential testing, uplift learners, and quasi-experimental DiD, Synthetic Control & Sharp RDD | Criteo 13.98M rows: Visit ITT +1.034 pp, IV/LATE +28.70 pp; mSPRT cumulative FPR 1.5% vs 25.5% naive peeking; MLDA age-21 RDD +9.29 deaths/100k ([CI](https://github.com/vijaykrishna11/causal-audit/actions/runs/51123947668)) | Python, DuckDB, NumPy/SciPy, LightGBM, Docker |
+| [StreamPulse](https://github.com/vijaykrishna11/streampulse) | Live Wikimedia EventStreams lakehouse with DLQ, watermarks, tumbling windows, checkpointing, deduplication, time-travel, and schema evolution | 2,082 live edits captured; 2,985 → 1,990 deduped into Iceberg (2 snapshots, 14→15 cols); Flink TaskManager recovered in 6.95s; 0 lag ([results](https://github.com/vijaykrishna11/streampulse/blob/main/results/benchmark_results.json)) | Kafka 3.9 (KRaft), Flink 1.20 SQL, Apache Iceberg, RustFS S3, DuckDB, Prometheus |
+| [agent-obs-mcp](https://github.com/vijaykrishna11/agent-obs-mcp) | Guardrailed MCP v2 (`MCPServer`) analytics server (Streamable HTTP + stdio) with read-only SQL checks, prompt/PII guardrails, OpenTelemetry tracing, and Prometheus metrics | 45 Jaeger traces (134 spans, 0 transport errors), 13 guardrail triggers, 4 blocked SQL attempts, Prometheus target `up`; synthetic demo warehouse ([results](https://github.com/vijaykrishna11/agent-obs-mcp/blob/main/results/trace_summary.json)) | Python, MCP v2, OpenTelemetry, Jaeger 1.76, Prometheus, DuckDB, Docker |
+| [CUDA Transformer Kernels](https://github.com/vijaykrishna11/cuda-transformer-kernels) | Hand-written CUDA C++ GEMM, FP16 WMMA tensor cores, online softmax, LayerNorm, and fused FlashAttention-style attention checked vs float64 and cuBLAS | Tesla T4: 75/75 tests pass; FP32 GEMM 89% of cuBLAS at 4096³; fused causal attention 15.9× faster than naive at 32×2048×64 ([results](https://github.com/vijaykrishna11/cuda-transformer-kernels#results)) | CUDA C++, PyTorch, pytest |
 | [GridPulse](https://github.com/vijaykrishna11/gridpulse) | Hourly US electricity-demand pipeline and day-ahead forecaster for 20 grid regions, scored against the EIA's own published forecast | 6.03% average error over 56 days, against 8.90% for EIA's forecast ([run](https://github.com/vijaykrishna11/gridpulse/actions/runs/49712401608)) | BigQuery, dbt, GitHub Actions, MLflow, FastAPI, $0 to run |
 | [MovieMatch](https://github.com/vijaykrishna11/moviematch) | Two-stage recommender on MovieLens 32M with a strict time-based split, plus a simulated A/B test (power analysis, CUPED, mSPRT) | LambdaRank re-ranking: NDCG@10 0.1673 against 0.1302 for the best retrieval blend | PySpark ALS, LightGBM, FastAPI, Docker |
 | [Fraud Detection System](https://github.com/vijaykrishna11/Fraud-Detection-System) | Fraud scoring treated as a decision system: cost-based thresholds, explainability, drift monitoring, real-time and batch paths | On the real IEEE-CIS transactions: test PR-AUC 0.546 against a 3.5% base rate; at a 1% review rate, precision 0.88 and recall 0.25 | XGBoost, scikit-learn |
+| [Grounded Support](https://github.com/vijaykrishna11/shopify-support-agent) | Shopify support app that extracts store policy facts and checks every refund, return, and delivery promise before replying; CI-gated synthetic evals | Held-out v3 first run: 0.0% unsafe-pass on probes (0/31) and dev (0/244); 11.5% unsafe-pass (3/26) on held-out handwritten ([report](https://github.com/vijaykrishna11/shopify-support-agent/blob/main/packages/evals/reports/heldout-v3-first-run.md)) | TypeScript, Shopify, Prisma, SQLite |
 | [DenialPath](https://github.com/vijaykrishna11/Denialpath) | Medicare Advantage denial-appeal copilot: extraction, a versioned deadline rules engine, retrieval from pgvector, and a cited draft that a verifier checks | Filing deadline right on 100% of the 40-letter test3 split; [live demo](https://denialpath-demo.onrender.com/) (synthetic letters) | FastAPI, Postgres + pgvector, Docker Compose |
 | [Care Navigator Agent](https://github.com/vijaykrishna11/care-navigator-agent) | Plain-language provider search that maps everyday words to the NUCC taxonomy and refuses medical advice by design | Top-1 specialty routing 0.917 on 120 labelled queries; refusal accuracy 1.000; evals gate CI | BM25 + dense retrieval, TF-IDF baseline |
 | [HPT-LA](https://github.com/vijaykrishna11/hpt-la) | Can software find LA County hospitals' price files the way CMS's rules intend? | 24 of 49 hospitals fully machine-discoverable ([dashboard](https://public.tableau.com/app/profile/vijay.krishna8665/viz/HPT-LACanamachinefindLAhospitalspricefiles/Dashboard1)) | Python, Tableau |
@@ -19,4 +24,3 @@ More: [DocFit AI](https://github.com/vijaykrishna11/docfit-ai) (provider search 
 React and PostgreSQL), [Medicare Part D spending prediction](https://github.com/vijaykrishna11/healthcare-drug-spending-prediction),
 [human action recognition with a 3D CNN](https://github.com/vijaykrishna11/human-action-recognition-3dcnn)
 and [IPL match analysis in Tableau](https://github.com/vijaykrishna11/IPL-Data-Analysis).
-
